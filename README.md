@@ -21,7 +21,7 @@ R を使ったことがない経済学部2年生が、ブラウザだけで順�
 | 段階 | 状態 |
 | --- | --- |
 | M0 土台（Vite＋React＋TS、webR、エディタ、出力と図、GitHub Pages への自動公開） | 実装済み。「自由に試す」画面で `1 + 1` と ggplot の図、起動秒数を確認できる |
-| M1 判定エンジン（`r108check`、スキーマ検証、判定の流れ、エラーの日本語化、進捗保存） | 実装済み |
+| M1 判定エンジン（`da108check`、スキーマ検証、判定の流れ、エラーの日本語化、進捗保存） | 実装済み |
 | M2 データ（合成データの生成・効果の再現テスト・コードブック） | 合成データは実装済み。公的統計は取得スクリプトの雛形のみ（統計表IDが未確認） |
 | M3 第1部（ステップ1〜9） | 本文・課題・判定を実装済み。ステップ3〜9は架空の企業「そらまめマーケット」の店舗データ（`sora_stores.csv`）で学ぶ。**教員レビューと学生の試用は未実施** |
 | M4 パッケージ検証 | 実装済み。検証ページ `#/pkgcheck`。34個中32個が動く（ranger→randomForest、RSQLite→duckdb に置換）。結果は `docs/m4-packages.md` |
@@ -43,7 +43,7 @@ R を使ったことがない経済学部2年生が、ブラウザだけで順�
 npm install
 npm run dev            # http://localhost:5173/
 npm test               # TypeScript の単体テストとスキーマ検証
-npm run test:r         # r108check の単体テストと全ステップの正解コード
+npm run test:r         # da108check の単体テストと全ステップの正解コード
 npm run test:e2e       # Playwright（ブラウザで webR を起動して判定を確かめる）
 npm run build          # dist/ に静的サイト（base は /da108/）
 Rscript data-raw/build_all.R   # データを再生成（チェックサムを public/data/checksums.txt に書く）
@@ -56,11 +56,11 @@ Rscript tests/r/test_synth.R   # 合成データに仕込んだ効果が推定�
 content/parts.yaml          12部と4段階、108ステップの目次
 content/steps/<番号>/       step.yaml（課題・正解・判定）と body.md（解説）
 schema/step.schema.json     step.yaml のスキーマ
-r/r108check/                判定用 R パッケージ。scripts/build-r.mjs で public/r/r108check.R にまとめ、webR 起動時に読む
+r/da108check/                判定用 R パッケージ。scripts/build-r.mjs で public/r/da108check.R にまとめ、webR 起動時に読む
 src/runtime/webr.ts         webR の起動・パッケージ・データ配置・実行（PostMessage チャンネル）
 src/runtime/grader.ts       判定の流れ
 src/runtime/errors.ts       R のエラーの日本語化表
-src/store/progress.ts       進捗（localStorage キー r108.v1）
+src/store/progress.ts       進捗（localStorage キー da108.v1）
 public/data/                学生が読むデータとコードブック
 data-raw/                   データの生成・取得スクリプト
 tests/                      r/（通常の R）、unit/（Vitest）、e2e/（Playwright）
@@ -71,4 +71,4 @@ tests/                      r/（通常の R）、unit/（Vitest）、e2e/（Pla
 ## 公開
 
 `main` に push すると GitHub Actions（`.github/workflows/ci.yml`）がビルド（教材の検証を含む）→ GitHub Pages への公開を行います。R テストと E2E は、内容の精査が終わるまで手動実行にしています（Actions の画面で「Run workflow」を押し、full にチェックを入れる）。
-リポジトリの Settings → Pages で Source を「GitHub Actions」にしてください。リポジトリ名が `da108` 以外のときは、環境変数 `R108_BASE`（例 `/myrepo/`）でビルドの base を変えます。
+リポジトリの Settings → Pages で Source を「GitHub Actions」にしてください。リポジトリ名が `da108` 以外のときは、環境変数 `DA108_BASE`（例 `/myrepo/`）でビルドの base を変えます。

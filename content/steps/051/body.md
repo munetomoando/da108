@@ -12,9 +12,9 @@ Quarto（クオート）は、`.qmd` という拡張子のファイルを Word�
 
 ## 雛形を Word に出力する
 
-1. ステップ50で作ったプロジェクト `r108` を開きます（RStudio は「File」→「Open Project...」）。
+1. ステップ50で作ったプロジェクト `da108` を開きます（RStudio は「File」→「Open Project...」）。
 2. このアプリから [pref_panel.csv](data/pref_panel.csv) をダウンロードし、`data` フォルダに移します。
-3. 雛形 [paper.qmd](local/paper.qmd) をダウンロードし、プロジェクトのフォルダ（`r108.Rproj` と同じ場所）に移して開きます。
+3. 雛形 [paper.qmd](local/paper.qmd) をダウンロードし、プロジェクトのフォルダ（`da108.Rproj` と同じ場所）に移して開きます。
 4. RStudio はエディタの上の「Render」ボタンを押します。Positron はエディタ右上の「Preview」ボタンを押します。
 5. 少し待つと、同じフォルダに `paper.docx` ができます。
    - Windows：エクスプローラーでプロジェクトのフォルダを開き、`paper.docx` をダブルクリックすると Word で開きます。

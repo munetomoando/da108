@@ -1,7 +1,7 @@
 # ローカル実行ステップの確認スクリプト（public/local/check_0XX.R）のテスト
 #   Rscript tests/r/test_local.R          # 全部
 #   Rscript tests/r/test_local.R 051      # ステップ51だけ
-#   R108_TEST_VERBOSE=1 Rscript tests/r/test_local.R 104   # 合格した見本の出力も表示する
+#   DA108_TEST_VERBOSE=1 Rscript tests/r/test_local.R 104   # 合格した見本の出力も表示する
 #
 # tests/local/<ステップ>/<見本>/ を自動で探し、見本ごとに一時フォルダへコピーして、
 # そこを作業フォルダにして別の R で source("check_0XX.R") を実行する。
@@ -15,7 +15,7 @@
 #                       読まないように、GIT_CONFIG_GLOBAL を空のファイル、GIT_CONFIG_NOSYSTEM=1 にして
 #                       _setup.R と確認スクリプトを実行する
 # quarto は環境変数 QUARTO_PATH → PATH → RStudio・Positron 同梱の順に探す（確認スクリプトと同じ）。
-# 見つからないときは、r108_render() を使うステップの見本をスキップする。
+# 見つからないときは、da108_render() を使うステップの見本をスキップする。
 
 args <- commandArgs(trailingOnly = TRUE)
 root <- normalizePath(".")
@@ -28,7 +28,7 @@ if (!is.null(attr(st, "status"))) cat("（注意）scripts/build-r.mjs を実行
 
 common <- new.env()
 sys.source(file.path(root, "local-src", "_common.R"), envir = common, keep.source = FALSE)
-quarto <- common$r108_find_quarto()
+quarto <- common$da108_find_quarto()
 cat("quarto: ", if (is.null(quarto)) "見つかりません（レンダリングするステップはスキップ）" else quarto, "\n\n", sep = "")
 
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
@@ -57,10 +57,10 @@ for (case in cases) {
   script <- file.path(root, "public", "local", paste0("check_", step, ".R"))
   src <- file.path(root, "local-src", paste0("check_", step, ".R"))
   if (!file.exists(script)) { cat("✗ ", name, ": ", script, " がありません\n", sep = ""); n_fail <- n_fail + 1L; next }
-  if (is.null(quarto) && any(grepl("r108_render\\(", readLines(src, warn = FALSE)))) {
+  if (is.null(quarto) && any(grepl("da108_render\\(", readLines(src, warn = FALSE)))) {
     cat("- ", name, ": quarto がないのでスキップ\n", sep = ""); n_skip <- n_skip + 1L; next
   }
-  tmp <- tempfile(paste0("r108_", step, "_"))
+  tmp <- tempfile(paste0("da108_", step, "_"))
   dir.create(tmp)
   files <- list.files(case, all.files = TRUE, recursive = TRUE, no.. = TRUE)
   files <- files[!files %in% c("_data.txt", "_expect_fail.txt", "_setup.R")]
@@ -105,7 +105,7 @@ for (case in cases) {
     unlink(empty_cfg)
   }
   n_run <- n_run + 1L
-  codes <- unique(unlist(regmatches(out, gregexpr(paste0("R108-", step, "-[0-9A-F]{4}"), out))))
+  codes <- unique(unlist(regmatches(out, gregexpr(paste0("DA108-", step, "-[0-9A-F]{4}"), out))))
   problems <- character()
   if (!is.null(attr(out, "status"))) problems <- c(problems, "確認スクリプトがエラーで止まった")
   if (kind == "pass") {
@@ -135,7 +135,7 @@ for (case in cases) {
     cat(paste0("    | ", out), sep = "\n")
   } else {
     cat("✓ ", name, " (", secs, "秒)\n", sep = "")
-    if (nzchar(Sys.getenv("R108_TEST_VERBOSE"))) cat(paste0("    | ", out), sep = "\n")
+    if (nzchar(Sys.getenv("DA108_TEST_VERBOSE"))) cat(paste0("    | ", out), sep = "\n")
   }
   unlink(tmp, recursive = TRUE)
 }

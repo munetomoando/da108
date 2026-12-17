@@ -9,7 +9,7 @@ data: [ec_orders.csv, ec_products.csv]
 learn: []
 local:
   script: check_100.R
-  code_sha256: "2454e34ddaff5bc7fdb6d539a12e8e8183154406670fbdb07495409e14880821"
+  code_sha256: "2c3b1e946402c996395dcc9c1ec589cd4acb3bf668accc176920379c76642333"
   instructions: |
     プロジェクトのフォルダに `report.qmd` と `data/ec_orders.csv`・`data/ec_products.csv` があり、Render で HTML（report.html）が出力できる状態にしてから、`check_100.R` を同じフォルダに保存し、コンソールで次を実行します。
 

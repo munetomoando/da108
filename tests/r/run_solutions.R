@@ -16,10 +16,10 @@ script_dir <- dirname(normalizePath(sub("^--file=", "", args[grep("^--file=", ar
 root <- normalizePath(file.path(script_dir, "..", ".."))
 targets <- commandArgs(trailingOnly = TRUE)
 
-# r108check をソースから読み込む（インストール不要）
-r108 <- new.env()
-for (f in list.files(file.path(root, "r", "r108check", "R"), full.names = TRUE)) sys.source(f, r108)
-attach(r108, name = "r108check", warn.conflicts = FALSE)
+# da108check をソースから読み込む（インストール不要）
+da108 <- new.env()
+for (f in list.files(file.path(root, "r", "da108check", "R"), full.names = TRUE)) sys.source(f, da108)
+attach(da108, name = "da108check", warn.conflicts = FALSE)
 
 # 1行目から使ってよい関数（演算子・基本の構文）
 base_allow <- c("<-", "=", "(", "{", "[", "[[", "$", "+", "-", "*", "/", "^", "!", "|>",

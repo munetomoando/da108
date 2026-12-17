@@ -33,10 +33,10 @@ describe('進捗の保存', () => {
 
   it('合わせて読み込むと、両方の完了が残る', () => {
     recordResult('001', 'a', true, ['a']);
-    const other = { version: 1, steps: { '002': { done: true, exercises: { a: true }, code: {} } }, localCodes: { '050': 'R108-050-7F3A' } };
+    const other = { version: 1, steps: { '002': { done: true, exercises: { a: true }, code: {} } }, localCodes: { '050': 'DA108-050-7F3A' } };
     importJson(JSON.stringify(other));
     expect(doneCount()).toBe(2);
-    expect(getProgress().localCodes['050']).toBe('R108-050-7F3A');
+    expect(getProgress().localCodes['050']).toBe('DA108-050-7F3A');
   });
 
   it('版の違う JSON は拒否する', () => {

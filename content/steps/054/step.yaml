@@ -9,7 +9,7 @@ data: [pref_panel.csv]
 learn: []
 local:
   script: check_054.R
-  code_sha256: "49b89a5549d3d4f0aee6704bd1b11b4fc62ae16734218e180f792bdcecf6250a"
+  code_sha256: "9b5e88fb3ace4522bd0769f85b5abcc4298ba26dad55f235ab2b60e0c4e850e3"
   instructions: |
     **実行する前に**
     - プロジェクトのフォルダに `mini_thesis.qmd`・`references.bib`・使うデータ（例 `data/pref_panel.csv`）がそろい、Render で Word が出力できること

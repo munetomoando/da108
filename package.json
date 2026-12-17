@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "validate": "node scripts/validate-content.mjs",
     "test": "vitest run",
-    "test:r": "Rscript -e 'testthat::test_local(\"r/r108check\")' && Rscript tests/r/run_solutions.R",
+    "test:r": "Rscript -e 'testthat::test_local(\"r/da108check\")' && Rscript tests/r/run_solutions.R",
     "test:e2e": "playwright test",
     "test:local": "Rscript tests/r/test_local.R"
   },

@@ -21,7 +21,7 @@ knitr:
 library(tidyverse)
 library(modelsummary)
 
-orders <- read_csv("C:/Users/hanako/Documents/r108_final/data/ec_orders.csv", show_col_types = FALSE)
+orders <- read_csv("C:/Users/hanako/Documents/da108_final/data/ec_orders.csv", show_col_types = FALSE)
 customers <- read_csv("data/ec_customers.csv", show_col_types = FALSE)
 
 # 2024年までに登録した顧客の、2025年の購入額（買わなかった人は0円）

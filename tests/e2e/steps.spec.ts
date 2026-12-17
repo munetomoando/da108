@@ -62,7 +62,7 @@ test('ステップ3: パッケージとデータを読み込み、全小課題�
     await expect(sec.locator('.feedback-pass').first()).toBeVisible();
   }
   await expect(page.getByText('このステップは完了です。')).toBeVisible();
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('r108.v1') ?? '{}'));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('da108.v1') ?? '{}'));
   expect(saved.steps['003'].done).toBe(true);
   // 再読み込みしても完了が残る
   await page.reload();
@@ -132,11 +132,11 @@ test('ローカル実行ステップ: 修了コードを照合して完了にす
   await expect(page.getByRole('link', { name: 'check_050.R' })).toBeVisible();
   const input = page.getByLabel('修了コード');
   const btn = page.getByRole('button', { name: '照合する' });
-  await input.fill('R108-050-0000');
+  await input.fill('DA108-050-0000');
   await btn.click();
   await expect(page.locator('.feedback-fail')).toContainText('一致しません');
   // 小文字・前後の空白は許す
-  await input.fill(' r108-050-7f3a ');
+  await input.fill(' da108-050-7f3a ');
   await btn.click();
   await expect(page.locator('.local-form ~ .feedback-pass')).toContainText('完了です');
 });

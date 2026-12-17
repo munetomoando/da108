@@ -12,7 +12,7 @@
 
 ## 雛形を HTML に出力する
 
-1. ステップ50で作ったプロジェクト `r108` を開きます。
+1. ステップ50で作ったプロジェクト `da108` を開きます。
 2. このアプリから [ec_orders.csv](data/ec_orders.csv) と [ec_products.csv](data/ec_products.csv) をダウンロードし、`data` フォルダに移します。
 3. 雛形 [report.qmd](local/report.qmd) をダウンロードし、プロジェクトのフォルダに移して開きます。
 4. RStudio は「Render」、Positron は「Preview」を押します。同じフォルダに `report.html` ができます。

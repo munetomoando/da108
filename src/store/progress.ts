@@ -1,7 +1,9 @@
-// 進捗を localStorage（キー r108.v1）に保存する。形は設計書「進捗データの形」のとおり。
+// 進捗を localStorage（キー da108.v1）に保存する。形は設計書「進捗データの形」のとおり。
 import { useSyncExternalStore } from 'react';
 
-export const STORAGE_KEY = 'r108.v1';
+export const STORAGE_KEY = 'da108.v1';
+/** 名前を r108 から da108 に変える前の保存キー。新しいキーがなければここから引き継ぐ */
+export const LEGACY_STORAGE_KEY = 'r108.v1';
 
 export type StepProgress = {
   done: boolean;
@@ -20,7 +22,7 @@ const empty = (): Progress => ({ version: 1, steps: {}, localCodes: {} });
 
 function read(): Progress {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return empty();
     return normalize(JSON.parse(raw));
   } catch {

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://r108/schema/step.schema.json",
-  "title": "r108 step.yaml",
+  "$id": "https://da108/schema/step.schema.json",
+  "title": "da108 step.yaml",
   "type": "object",
   "required": ["id", "part", "title", "question", "minutes", "mode", "learn"],
   "additionalProperties": false,

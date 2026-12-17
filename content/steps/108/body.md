@@ -49,12 +49,12 @@ m2 <- lm(sales ~ channel + age, data = cust)
 
 ## 手順
 
-1. **プロジェクトを作る。** RStudio は「File」→「New Project...」→「New Directory」→「New Project」で、名前を `r108_final` にします（Positron は「File」→「New Folder from Template...」）。`data` フォルダを作り、使うデータを入れます。`ec_*` なら [ec_orders.csv](data/ec_orders.csv)・[ec_customers.csv](data/ec_customers.csv)・[ec_products.csv](data/ec_products.csv) をダウンロードして入れます。
+1. **プロジェクトを作る。** RStudio は「File」→「New Project...」→「New Directory」→「New Project」で、名前を `da108_final` にします（Positron は「File」→「New Folder from Template...」）。`data` フォルダを作り、使うデータを入れます。`ec_*` なら [ec_orders.csv](data/ec_orders.csv)・[ec_customers.csv](data/ec_customers.csv)・[ec_products.csv](data/ec_products.csv) をダウンロードして入れます。
 2. **Git を始める。** ターミナルで `git init` を実行し、第104ステップと同じ `.gitignore`（`.Rproj.user/`・`.Rhistory`・`.RData`・`data/`・`.Renviron`）を書いて、`.gitignore` と `.Rproj` をコミットします（1つ目）。
 3. **雛形を置く。** [final.qmd](local/final.qmd) をダウンロードしてプロジェクトのフォルダに移し、何も変えずに Render（Positron は Preview）します。`final.html` ができれば準備完了です。Windows はエクスプローラー、macOS は Finder で `final.html` をダブルクリックすると、ブラウザで開きます。
 4. **少しずつ書いて、そのたびにコミットする。** たとえば「データを読んで整える」「図を足す」「モデルと表を足す」「要約と結論を書く」のように、ひとまとまりごとに `git add final.qmd` と `git commit -m "説明"` で記録します。数字が変わる変更は、必ずコミットを分けます。
 5. **README を書く。** 見出しを「問い」「データ」「結論」「作り方」にし、データの入手方法と、Render で `final.html` を作る手順を書いてコミットします。
-6. **GitHub に送る。** GitHub で **Private** の空のリポジトリ `r108_final` を作り、第105ステップと同じく `git remote add origin https://github.com/あなたのID/r108_final.git`、`git push -u origin main` で送ります。リポジトリのページで、`data` フォルダがないことを目で確かめます。
+6. **GitHub に送る。** GitHub で **Private** の空のリポジトリ `da108_final` を作り、第105ステップと同じく `git remote add origin https://github.com/あなたのID/da108_final.git`、`git push -u origin main` で送ります。リポジトリのページで、`data` フォルダがないことを目で確かめます。
 7. **確かめる。** R を再起動してから Render し直し、下の点検表で見直してから、確認スクリプトを実行します。直したら、コミットして push してから、もう一度実行します。
 
 `final.html` をリポジトリに入れるかは自分で決めて構いません。入れると、データを持たない人も GitHub から結果を見られます。図や表に社外秘の数字が出ているなら、上司に確かめてからにします。

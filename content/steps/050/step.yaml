@@ -9,7 +9,7 @@ data: [wage_survey.csv]
 learn: [install.packages, source]
 local:
   script: check_050.R
-  code_sha256: ce971a666b3e128cf3643c171b0cda7f9d7638a18a2fc872270983582f6c06e8
+  code_sha256: cb80f976e3297cacfbec9ba89130ffd0cd591f1e16435d0665a36c324612d5a8
   instructions: |
     プロジェクトのフォルダに `data/wage_survey.csv` と `step45.R` を用意してから、`check_050.R` を同じフォルダに保存し、コンソールで次を実行します。
 

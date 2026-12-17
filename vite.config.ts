@@ -4,7 +4,7 @@ import thirdPartyLicenses from './scripts/third-party-licenses.mjs';
 
 // GitHub Pages では https://<user>.github.io/da108/ に置く。ローカルでは / で動かす
 export default defineConfig(({ command, isPreview }) => ({
-  base: process.env.R108_BASE ?? (command === 'build' || isPreview ? '/da108/' : '/'),
+  base: process.env.DA108_BASE ?? (command === 'build' || isPreview ? '/da108/' : '/'),
   plugins: [react(), thirdPartyLicenses()],
   optimizeDeps: { exclude: ['webr'] },
   server: { fs: { allow: ['.'] } },

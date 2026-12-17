@@ -9,7 +9,7 @@ data: [pref_panel.csv]
 learn: ["knitr::kable"]
 local:
   script: check_051.R
-  code_sha256: 6147367e462c5a1875bf6265867914b26c50add56bbe826e20ffb824f8f154ed
+  code_sha256: 54a997773a9cc74b34e4acb10930270716b3f469b7aaf535820e5ca510d95b80
   instructions: |
     プロジェクトのフォルダに `paper.qmd` と `data/pref_panel.csv` があり、Render で Word が出力できる状態にしてから、`check_051.R` を同じフォルダに保存し、コンソールで次を実行します。
 

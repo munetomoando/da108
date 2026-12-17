@@ -22,7 +22,7 @@ list(icon = "currency-yen", color = "primary", value = round(now$sales / 10000))
 
 ## 雛形を出力する
 
-1. プロジェクト `r108` を開き、`data` フォルダに [ec_orders.csv](data/ec_orders.csv) と [ec_products.csv](data/ec_products.csv) があることを確かめます（ステップ100でダウンロードしたもの）。
+1. プロジェクト `da108` を開き、`data` フォルダに [ec_orders.csv](data/ec_orders.csv) と [ec_products.csv](data/ec_products.csv) があることを確かめます（ステップ100でダウンロードしたもの）。
 2. 雛形 [dashboard.qmd](local/dashboard.qmd) をダウンロードし、プロジェクトのフォルダに移して開きます。
 3. RStudio は「Render」、Positron は「Preview」を押します。同じフォルダに `dashboard.html` と、図を入れた `dashboard_files` フォルダができます。
    - Windows：エクスプローラーで `dashboard.html` をダブルクリックし、ブラウザで開きます。

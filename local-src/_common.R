@@ -3,34 +3,34 @@
 # そのため、ここで定義した関数や変数は学生のグローバル環境に残らない。
 #
 # 確認スクリプト（local-src/check_0XX.R）で使える関数:
-#   r108_item(ok, label, hint = NULL)  確認項目を1つ記録して ✓/✗ を表示する
-#   r108_find_quarto()                 quarto コマンドのパス（なければ NULL）
-#   r108_render(qmd, to = "docx")      quarto でレンダリング → list(ok, output, log)
+#   da108_item(ok, label, hint = NULL)  確認項目を1つ記録して ✓/✗ を表示する
+#   da108_find_quarto()                 quarto コマンドのパス（なければ NULL）
+#   da108_render(qmd, to = "docx")      quarto でレンダリング → list(ok, output, log)
 #                                      to は "docx"・"html"・"dashboard"（出力は .html）など
-#   r108_read_qmd(qmd)                 qmd を読み、YAML・見出し・チャンク・@key を取り出す
-#   r108_finish(step, code)            全項目合格なら修了コードを表示する
-# 補助（任意）: r108_docx_text(docx), r108_docx_files(docx), r108_read_bib(bib),
-#               r108_log_hint(log)（レンダリングのログからエラーの要点を取り出す）
-#               r108_qmd_section(q, pattern)（r108_read_qmd() の結果から、見出しが pattern に合う節の本文の行）
-#               r108_read_html(html)（HTML の見出し・表示されたコード・図・数値カード・表を数える）
-#               r108_html_section(h, pattern)（r108_read_html() の結果から、見出しが pattern に合う節の文字列）
-# Git（ステップ104・105・108）: r108_git_find(), r108_git(args, git), r108_git_install_hint(),
-#               r108_git_toplevel(git), r108_git_n_commits(git), r108_git_tracked(git),
-#               r108_git_ignored(path, git), r108_git_history_files(git), r108_git_dirty(git),
-#               r108_secret_pattern（機密のファイル）, r108_token_patterns（トークンらしい文字列）
+#   da108_read_qmd(qmd)                 qmd を読み、YAML・見出し・チャンク・@key を取り出す
+#   da108_finish(step, code)            全項目合格なら修了コードを表示する
+# 補助（任意）: da108_docx_text(docx), da108_docx_files(docx), da108_read_bib(bib),
+#               da108_log_hint(log)（レンダリングのログからエラーの要点を取り出す）
+#               da108_qmd_section(q, pattern)（da108_read_qmd() の結果から、見出しが pattern に合う節の本文の行）
+#               da108_read_html(html)（HTML の見出し・表示されたコード・図・数値カード・表を数える）
+#               da108_html_section(h, pattern)（da108_read_html() の結果から、見出しが pattern に合う節の文字列）
+# Git（ステップ104・105・108）: da108_git_find(), da108_git(args, git), da108_git_install_hint(),
+#               da108_git_toplevel(git), da108_git_n_commits(git), da108_git_tracked(git),
+#               da108_git_ignored(path, git), da108_git_history_files(git), da108_git_dirty(git),
+#               da108_secret_pattern（機密のファイル）, da108_token_patterns（トークンらしい文字列）
 #
-# 修了コードは平文で書かず、次で作った整数ベクトルを r108_finish() に渡す:
-#   dput(bitwXor(utf8ToInt("R108-0XX-XXXX"), 42L))
+# 修了コードは平文で書かず、次で作った整数ベクトルを da108_finish() に渡す:
+#   dput(bitwXor(utf8ToInt("DA108-0XX-XXXX"), 42L))
 
 if (getRversion() < "4.1.0") {
   stop("This script needs R 4.1 or later. Please install the latest R from https://cran.r-project.org/")
 }
 
-.r108 <- new.env(parent = emptyenv())
-.r108$items <- data.frame(label = character(), ok = logical(), stringsAsFactors = FALSE)
+.da108 <- new.env(parent = emptyenv())
+.da108$items <- data.frame(label = character(), ok = logical(), stringsAsFactors = FALSE)
 
 # 確認項目を1つ記録し、✓ か ✗ を表示する。ok が NA・長さ0・エラーなら失敗。
-r108_item <- function(ok, label, hint = NULL) {
+da108_item <- function(ok, label, hint = NULL) {
   res <- tryCatch(
     suppressWarnings({
       v <- ok
@@ -38,7 +38,7 @@ r108_item <- function(ok, label, hint = NULL) {
     }),
     error = function(e) FALSE
   )
-  .r108$items <- rbind(.r108$items, data.frame(label = label, ok = res, stringsAsFactors = FALSE))
+  .da108$items <- rbind(.da108$items, data.frame(label = label, ok = res, stringsAsFactors = FALSE))
   cat(if (res) "  \u2713 " else "  \u2717 ", label, "\n", sep = "")
   if (!res && !is.null(hint) && length(hint) > 0 && any(nzchar(hint))) {
     cat(paste0("      \u2192 ", hint, collapse = "\n"), "\n", sep = "")
@@ -47,7 +47,7 @@ r108_item <- function(ok, label, hint = NULL) {
 }
 
 # quarto コマンドを探す。QUARTO_PATH → PATH → RStudio・Positron 同梱 → 標準のインストール先。
-r108_find_quarto <- function() {
+da108_find_quarto <- function() {
   exe <- if (.Platform$OS.type == "windows") "quarto.exe" else "quarto"
   ok_file <- function(p) length(p) == 1L && !is.na(p) && nzchar(p) && file.exists(p) && !dir.exists(p)
   env <- Sys.getenv("QUARTO_PATH")
@@ -96,10 +96,10 @@ r108_find_quarto <- function() {
 }
 
 # quarto で qmd をレンダリングする。PDF は TinyTeX が要るので、確認には docx を使う。
-r108_render <- function(qmd, to = "docx") {
+da108_render <- function(qmd, to = "docx") {
   fail <- function(log) list(ok = FALSE, output = NA_character_, log = log)
   if (!file.exists(qmd)) return(fail(paste0(qmd, " がありません。")))
-  quarto <- r108_find_quarto()
+  quarto <- da108_find_quarto()
   if (is.null(quarto)) return(fail("quarto が見つかりません。"))
   qmd <- normalizePath(qmd, winslash = "/")
   ext <- switch(to, docx = "docx", html = "html", dashboard = "html", revealjs = "html", pdf = "pdf", typst = "pdf", to)
@@ -128,7 +128,7 @@ r108_render <- function(qmd, to = "docx") {
 }
 
 # レンダリングのログから、エラーの行と「Quitting from」の行を取り出す（hint 用）
-r108_log_hint <- function(log, n = 8) {
+da108_log_hint <- function(log, n = 8) {
   l <- strsplit(log, "\n")[[1]]
   l <- trimws(l[nzchar(trimws(l))])
   err <- grep("^(Error|ERROR|\u30a8\u30e9\u30fc)|Quitting from|object .* not found", l)
@@ -138,7 +138,7 @@ r108_log_hint <- function(log, n = 8) {
 }
 
 # qmd を UTF-8 で読み、YAML ヘッダ・見出し・チャンク・ラベル・@key を取り出す。
-r108_read_qmd <- function(qmd) {
+da108_read_qmd <- function(qmd) {
   lines <- readLines(qmd, encoding = "UTF-8", warn = FALSE)
   lines <- enc2utf8(lines)
   lines <- sub("^\ufeff", "", lines)
@@ -250,9 +250,9 @@ r108_read_qmd <- function(qmd) {
   )
 }
 
-# r108_read_qmd() の結果から、見出しが pattern（正規表現）に合う最初の節の本文の行を返す。
+# da108_read_qmd() の結果から、見出しが pattern（正規表現）に合う最初の節の本文の行を返す。
 # 節は次の同じかより上の階層の見出しの手前まで。コードチャンクの行は空になっている（インラインの `r ` は残る）。
-r108_qmd_section <- function(q, pattern) {
+da108_qmd_section <- function(q, pattern) {
   if (is.null(q) || !nrow(q$headings)) return(character())
   w <- grep(pattern, q$headings$text)
   if (!length(w)) return(character())
@@ -274,7 +274,7 @@ r108_qmd_section <- function(q, pattern) {
 #   n_valuebox… 数値カード（ダッシュボードの valuebox）の数
 #   n_table   … <table> の数
 # HTML の断片からタグを除き、よく使う文字参照を戻す
-r108_strip_tags <- function(s) {
+da108_strip_tags <- function(s) {
   s <- gsub("<[^>]+>", "", s)
   s <- gsub("&nbsp;|&#160;", " ", s)
   s <- gsub("&lt;", "<", s, fixed = TRUE)
@@ -284,12 +284,12 @@ r108_strip_tags <- function(s) {
   gsub("&amp;", "&", s, fixed = TRUE)
 }
 
-r108_read_html <- function(html) {
+da108_read_html <- function(html) {
   x <- enc2utf8(paste(readLines(html, encoding = "UTF-8", warn = FALSE), collapse = "\n"))
   x <- gsub("(?is)<script\\b.*?</script>", "", x, perl = TRUE)
   x <- gsub("(?is)<style\\b.*?</style>", "", x, perl = TRUE)
   x <- gsub("(?s)<!--.*?-->", "", x, perl = TRUE)
-  strip <- r108_strip_tags
+  strip <- da108_strip_tags
   m <- gregexpr("(?is)<h([1-6])\\b([^>]*)>(.*?)</h\\1>", x, perl = TRUE)[[1]]
   headings <- data.frame(level = integer(), text = character(), title = logical(),
                          start = integer(), end = integer(), stringsAsFactors = FALSE)
@@ -321,9 +321,9 @@ r108_read_html <- function(html) {
   )
 }
 
-# r108_read_html() の結果から、見出しが pattern（正規表現）に合う最初の節の文字列（タグを除く）を返す。
+# da108_read_html() の結果から、見出しが pattern（正規表現）に合う最初の節の文字列（タグを除く）を返す。
 # 節は次の同じかより上の階層の見出しの手前まで。題名（title）の h1 は数えない。
-r108_html_section <- function(h, pattern) {
+da108_html_section <- function(h, pattern) {
   hd <- h$headings[!h$headings$title, , drop = FALSE]
   w <- grep(pattern, hd$text)
   if (!length(w)) return("")
@@ -331,16 +331,16 @@ r108_html_section <- function(h, pattern) {
   nxt <- which(seq_len(nrow(hd)) > i & hd$level <= hd$level[i])
   to <- if (length(nxt)) hd$start[nxt[1]] - 1L else nchar(h$html)
   s <- substr(h$html, hd$end[i] + 1L, to)
-  trimws(gsub("\\s+", " ", r108_strip_tags(s)))
+  trimws(gsub("\\s+", " ", da108_strip_tags(s)))
 }
 
 # docx の中のファイル一覧（word/media/ に画像があるかなどを調べる）
-r108_docx_files <- function(docx) {
+da108_docx_files <- function(docx) {
   tryCatch(utils::unzip(docx, list = TRUE)$Name, error = function(e) character())
 }
 
 # docx の本文（word/document.xml）からタグを除いた文字列。一時ファイルは作らない。
-r108_docx_text <- function(docx, xml = FALSE) {
+da108_docx_text <- function(docx, xml = FALSE) {
   con <- unz(docx, "word/document.xml", encoding = "UTF-8")
   on.exit(close(con))
   x <- paste(readLines(con, warn = FALSE, encoding = "UTF-8"), collapse = "")
@@ -357,7 +357,7 @@ r108_docx_text <- function(docx, xml = FALSE) {
 }
 
 # references.bib のキーの一覧
-r108_read_bib <- function(bib) {
+da108_read_bib <- function(bib) {
   b <- enc2utf8(readLines(bib, encoding = "UTF-8", warn = FALSE))
   m <- regmatches(b, regexec("^\\s*@([A-Za-z]+)\\s*[{(]\\s*([^,[:space:]]+)\\s*,", b))
   keys <- vapply(m, function(x) if (length(x) && tolower(x[2]) != "comment" && tolower(x[2]) != "string") x[3] else NA_character_, "")
@@ -369,7 +369,7 @@ r108_read_bib <- function(bib) {
 
 # git コマンドのパス。見つからなければ NULL。macOS で開発ツールが入っていないときは、
 # /usr/bin/git を実行するとインストールの画面が出るので、実行せずに NULL を返す。
-r108_git_find <- function() {
+da108_git_find <- function() {
   ok_file <- function(p) length(p) == 1L && !is.na(p) && nzchar(p) && file.exists(p) && !dir.exists(p)
   w <- Sys.which("git")[[1]]
   cands <- if (ok_file(w)) w else character()
@@ -394,7 +394,7 @@ r108_git_find <- function() {
 }
 
 # git を実行し、list(ok, status, out) を返す。リポジトリを書き換えないよう --no-optional-locks を付ける。
-r108_git <- function(args, git = r108_git_find()) {
+da108_git <- function(args, git = da108_git_find()) {
   if (is.null(git)) return(list(ok = FALSE, status = 127L, out = character()))
   q <- function(x) ifelse(grepl("^[A-Za-z0-9_./=:@-]+$", x), x, shQuote(x))
   out <- suppressWarnings(tryCatch(
@@ -408,7 +408,7 @@ r108_git <- function(args, git = r108_git_find()) {
 }
 
 # git の入れ方（OS ごと）
-r108_git_install_hint <- function() {
+da108_git_install_hint <- function() {
   if (.Platform$OS.type == "windows") {
     "Git for Windows を https://gitforwindows.org/ から入れ、RStudio を再起動してから、もう一度 source してください。"
   } else if (Sys.info()[["sysname"]] == "Darwin") {
@@ -419,8 +419,8 @@ r108_git_install_hint <- function() {
 }
 
 # 作業フォルダがリポジトリの一番上か。list(is_repo, top, here)
-r108_git_toplevel <- function(git) {
-  r <- r108_git(c("rev-parse", "--show-toplevel"), git)
+da108_git_toplevel <- function(git) {
+  r <- da108_git(c("rev-parse", "--show-toplevel"), git)
   here <- normalizePath(getwd(), winslash = "/")
   top <- if (r$ok && length(r$out)) normalizePath(r$out[1], winslash = "/", mustWork = FALSE) else NA_character_
   list(is_repo = r$ok, top = top, here = here,
@@ -428,37 +428,37 @@ r108_git_toplevel <- function(git) {
 }
 
 # コミットの数（HEAD から数える）。コミットがなければ 0
-r108_git_n_commits <- function(git) {
-  r <- r108_git(c("rev-list", "--count", "HEAD"), git)
+da108_git_n_commits <- function(git) {
+  r <- da108_git(c("rev-list", "--count", "HEAD"), git)
   if (!r$ok || !length(r$out)) return(0L)
   n <- suppressWarnings(as.integer(r$out[1]))
   if (is.na(n)) 0L else n
 }
 
 # 追跡しているファイル（HEAD ではなく、いまのインデックス）
-r108_git_tracked <- function(git) {
-  r <- r108_git(c("ls-files"), git)
+da108_git_tracked <- function(git) {
+  r <- da108_git(c("ls-files"), git)
   if (r$ok) r$out else character()
 }
 
 # path が .gitignore で除外されるか（ファイルがなくても、追跡していても、規則だけで判定する）
-r108_git_ignored <- function(path, git) {
-  r108_git(c("check-ignore", "--no-index", "-q", path), git)$status == 0L
+da108_git_ignored <- function(path, git) {
+  da108_git(c("check-ignore", "--no-index", "-q", path), git)$status == 0L
 }
 
 # 過去のどのコミット（すべてのブランチ）に入ったことがあるファイルの一覧
-r108_git_history_files <- function(git) {
-  r <- r108_git(c("log", "--all", "--format=", "--name-only"), git)
+da108_git_history_files <- function(git) {
+  r <- da108_git(c("log", "--all", "--format=", "--name-only"), git)
   if (!r$ok) return(character())
   unique(r$out[nzchar(r$out)])
 }
 
 # 機密として扱うファイル（data/ の中と .Renviron）
-r108_secret_pattern <- "(^|/)data/|(^|/)\\.Renviron$"
+da108_secret_pattern <- "(^|/)data/|(^|/)\\.Renviron$"
 
 # まだコミットしていない変更（check_1XX.R は除く）
-r108_git_dirty <- function(git) {
-  r <- r108_git(c("status", "--porcelain", "--untracked-files=all"), git)
+da108_git_dirty <- function(git) {
+  r <- da108_git(c("status", "--porcelain", "--untracked-files=all"), git)
   if (!r$ok) return(NA_character_)
   x <- r$out[nzchar(r$out)]
   files <- sub("^.. ", "", x)
@@ -467,12 +467,12 @@ r108_git_dirty <- function(git) {
 }
 
 # トークンや API キーらしい文字列（git grep -E で使う）
-r108_token_patterns <- c("ghp_[A-Za-z0-9]{30,}", "github_pat_[A-Za-z0-9_]{30,}", "gh[ousr]_[A-Za-z0-9]{30,}",
+da108_token_patterns <- c("ghp_[A-Za-z0-9]{30,}", "github_pat_[A-Za-z0-9_]{30,}", "gh[ousr]_[A-Za-z0-9]{30,}",
                          "sk-[A-Za-z0-9_-]{20,}", "AKIA[0-9A-Z]{16}", "-----BEGIN [A-Z ]*PRIVATE KEY-----")
 
 # 全項目が合格なら修了コードを表示する。code は bitwXor(utf8ToInt(コード), 42L) の整数ベクトル。
-r108_finish <- function(step, code) {
-  items <- .r108$items
+da108_finish <- function(step, code) {
+  items <- .da108$items
   n_ok <- sum(items$ok)
   n <- nrow(items)
   cat("\n")

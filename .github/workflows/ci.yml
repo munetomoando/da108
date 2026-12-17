@@ -31,8 +31,8 @@ jobs:
         with:
           packages: any::testthat, any::yaml, any::rlang, any::dplyr, any::readr, any::ggplot2, any::tidyr, any::lubridate, any::stringi, any::stringr, any::forcats, any::readxl, any::janitor, any::jsonlite, any::gapminder, any::writexl, any::fixest, any::modelsummary, any::wooldridge, any::sandwich, any::tidyverse, any::here, any::renv, any::knitr, any::rmarkdown, any::ragg, any::MatchIt, any::causaldata, any::tidymodels, any::rpart, any::randomForest, any::shiny, any::duckdb, any::dbplyr, any::DBI
           dependencies: '"hard"'
-      - name: r108check の単体テスト
-        run: Rscript -e 'testthat::test_local("r/r108check", stop_on_failure = TRUE)'
+      - name: da108check の単体テスト
+        run: Rscript -e 'testthat::test_local("r/da108check", stop_on_failure = TRUE)'
       - name: 全ステップの正解コード
         run: Rscript tests/r/run_solutions.R
       - name: 合成データの効果の再現

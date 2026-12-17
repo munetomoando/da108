@@ -9,7 +9,7 @@ data: [ec_orders.csv, ec_customers.csv, ec_products.csv]
 learn: []
 local:
   script: check_108.R
-  code_sha256: "5aa6b260215bf8ad5dc0a0f6df8585de92a290a9b4a7092b4b9da41641caa9f5"
+  code_sha256: "538a3af3ec769d80fc3be073daafe11d03fa283a0529a517523f7ece2f532523"
   instructions: |
     **実行する前に**
     - 修了課題のプロジェクトのフォルダに `final.qmd`・`README.md`・`.gitignore` と使うデータ（`data/` の中）がそろい、Render で `final.html` が出力できること

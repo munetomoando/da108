@@ -30,7 +30,7 @@ export default function LocalStep({ step, done, savedCode }: { step: Step; done:
           確認スクリプト <a href={url} download>{local.script}</a> をダウンロードします。
         </li>
         <li>RStudio か Positron で、作業中のプロジェクトを開いた状態で実行します。</li>
-        <li>合格すると「R108-…」で始まる修了コードが表示されます。下に貼り付けてください。</li>
+        <li>合格すると「DA108-…」で始まる修了コードが表示されます。下に貼り付けてください。</li>
       </ol>
       {local.instructions && <Markdown source={local.instructions} />}
       <div className="local-form">
@@ -38,7 +38,7 @@ export default function LocalStep({ step, done, savedCode }: { step: Step; done:
         <input
           id="local-code"
           value={code}
-          placeholder={`R108-${step.id}-XXXX`}
+          placeholder={`DA108-${step.id}-XXXX`}
           onChange={(e) => setCode(e.target.value)}
           disabled={done}
         />

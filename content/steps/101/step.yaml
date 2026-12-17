@@ -9,7 +9,7 @@ data: [ec_orders.csv, ec_products.csv]
 learn: []
 local:
   script: check_101.R
-  code_sha256: "7fba72dde6ae341c5b8508b8cdd148f9882980a0c2f8ab03b92f851fd5672f1f"
+  code_sha256: "9e517c5d80edea216318051ef8b21e78fc9d7b4cc45d0edeb6c9445a4426516f"
   instructions: |
     プロジェクトのフォルダに `dashboard.qmd` と `data/ec_orders.csv`・`data/ec_products.csv` があり、Render でダッシュボード（dashboard.html）が出力できる状態にしてから、`check_101.R` を同じフォルダに保存し、コンソールで次を実行します。
 

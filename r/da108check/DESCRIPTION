@@ -1,4 +1,4 @@
-Package: r108check
+Package: da108check
 Title: Graders for the R 108 Steps Course
 Version: 0.1.0
 Authors@R: person("Munetomo", "Ando", role = c("aut", "cre"))

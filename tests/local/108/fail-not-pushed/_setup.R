@@ -11,7 +11,7 @@ g("init", "-q", "-b", "main")
 g("config", "user.name", "Sorano Hanako")
 g("config", "user.email", "hanako@example.com")
 # 1. プロジェクトと .gitignore
-g("add", ".gitignore", "r108_final.Rproj")
+g("add", ".gitignore", "da108_final.Rproj")
 g("commit", "-q", "-m", "プロジェクトと .gitignore を作る")
 # 2〜4. 報告書を少しずつ書く（見出しの位置で切る）
 cut_at <- function(h) { i <- grep(h, final, fixed = TRUE)[1]; final[seq_len(i - 1L)] }

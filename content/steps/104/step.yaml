@@ -9,7 +9,7 @@ data: []
 learn: []
 local:
   script: check_104.R
-  code_sha256: "b453fbf39eb8a188e10fa65fc8a1b06bd55f04be1ae26314195b1fbdc583bad0"
+  code_sha256: "e375b92d62208e6e6553d4ccb6e03404e1f94b74943d9b45a4fccc02023cedb4"
   instructions: |
     **実行する前に**
     - 本文の手順を終え、ステップ102のプロジェクト（`sora_app`）が Git のリポジトリになっていて、コミットが3つ以上あること

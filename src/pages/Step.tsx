@@ -23,7 +23,7 @@ export default function Step() {
     loadStep(id).then((d) => {
       if (!alive) return;
       setData(d);
-      if (d) document.title = `${Number(id)}. ${d.step.title} | R108`;
+      if (d) document.title = `${Number(id)}. ${d.step.title} | DA108`;
       if (d && d.step.mode === 'browser') {
         setPrep({ phase: 'loading', msg: 'R を準備しています…' });
         prepareStep(d.step, (msg) => alive && setPrep({ phase: 'loading', msg }))

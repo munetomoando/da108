@@ -63,16 +63,16 @@ export function startR(): Promise<WebR> {
   starting = (async () => {
     const w = new WebR({ channelType: ChannelType.PostMessage, interactive: false });
     await w.init();
-    const src = await fetch(`${BASE}r/r108check.R`).then((r) => {
-      if (!r.ok) throw new Error('判定用スクリプト r108check.R を読み込めませんでした');
+    const src = await fetch(`${BASE}r/da108check.R`).then((r) => {
+      if (!r.ok) throw new Error('判定用スクリプト da108check.R を読み込めませんでした');
       return r.text();
     });
-    await w.FS.writeFile(`${HOME}/r108check.R`, new TextEncoder().encode(src));
+    await w.FS.writeFile(`${HOME}/da108check.R`, new TextEncoder().encode(src));
     await w.evalRVoid(`
       local({
         e <- new.env()
-        sys.source("${HOME}/r108check.R", envir = e)
-        attach(e, name = "r108check", warn.conflicts = FALSE)
+        sys.source("${HOME}/da108check.R", envir = e)
+        attach(e, name = "da108check", warn.conflicts = FALSE)
       })
       options(width = 80, warn = 1, pillar.width = 80)
       dir.create("data", showWarnings = FALSE)
@@ -157,7 +157,7 @@ export function callR(fn: string, args: Record<string, string>): Promise<string>
     const w = await startR();
     const names: string[] = [];
     for (const [k, v] of Object.entries(args)) {
-      const name = `.r108_arg_${k}`;
+      const name = `.da108_arg_${k}`;
       await bindString(w, name, v);
       names.push(`${k} = ${name}`);
     }
@@ -170,10 +170,10 @@ export function runStudentCode(code: string, plot = { width: 720, height: 480 })
   return serial(async () => {
     const w = await startR();
     setState({ phase: 'busy', message: '実行中…' });
-    await bindString(w, '.r108_code', code);
+    await bindString(w, '.da108_code', code);
     const shelter = await new w.Shelter();
     try {
-      const cap = await shelter.captureR('run_student(.r108_code)', {
+      const cap = await shelter.captureR('run_student(.da108_code)', {
         withAutoprint: false,
         captureStreams: true,
         captureConditions: true,

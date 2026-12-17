@@ -9,7 +9,7 @@ data: [pref_panel.csv]
 learn: []
 local:
   script: check_052.R
-  code_sha256: 4059d7acee390a1b6222447915e0b4dc551b7f406932711611adcedb7d15a4ea
+  code_sha256: f1d9967a8a281ccf9d1009023a5be425eaaa9c96a7efcab44b004a4274f448a9
   instructions: |
     paper.qmd に参考文献と相互参照を加え、`references.bib` を同じフォルダに置いてから、`check_052.R` を保存し、コンソールで次を実行します。
 

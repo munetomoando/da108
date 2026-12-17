@@ -9,7 +9,7 @@ data: [pref_panel.csv]
 learn: [here, slice_sample]
 local:
   script: check_053.R
-  code_sha256: "40d4486cc1748df6135e0b762e0225ffa2d07a7be1c8d39bb4f5421b21ebcac8"
+  code_sha256: "6835986dfbc613b80ce6dd132b8d71be33088f3ef6d1b45f8ba694d00845b006"
   instructions: |
     **実行する前に**
     - 本文の手順1〜7を終え、`renv.lock` と `scripts/01_clean.R`・`scripts/02_analysis.R`（`03_` 以降は任意）がそろっていること

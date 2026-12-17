@@ -15,7 +15,7 @@ cat("アプリのフォルダ: ", normalizePath(getwd(), winslash = "/"), "\n\n"
 # ---- 1. shiny ----
 has_shiny <- requireNamespace("shiny", quietly = TRUE)
 shiny_ok <- has_shiny && utils::packageVersion("shiny") >= "1.5.0"
-r108_item(shiny_ok,
+da108_item(shiny_ok,
   paste0("shiny パッケージが入っている",
          if (has_shiny) paste0("（", utils::packageVersion("shiny"), "）") else ""),
   if (has_shiny) "shiny が古すぎます。install.packages(\"shiny\") で新しくしてから、R を再起動しましょう。"
@@ -24,7 +24,7 @@ r108_item(shiny_ok,
 # ---- 2. app.R ----
 app_file <- "app.R"
 has_app <- file.exists(app_file)
-r108_item(has_app, "このフォルダに app.R がある",
+da108_item(has_app, "このフォルダに app.R がある",
   c(if (length(list.files(pattern = "\\.[Rr]$"))) paste0("いまあるスクリプト: ",
       paste(utils::head(setdiff(list.files(pattern = "\\.[Rr]$"), "check_102.R"), 5), collapse = ", ")),
     "アプリのコードは、ファイル名を app.R にしてプロジェクトのフォルダの一番上に保存します。check_102.R も同じフォルダに置きます。"))
@@ -32,7 +32,7 @@ r108_item(has_app, "このフォルダに app.R がある",
 parsed <- if (has_app) tryCatch(parse(app_file, keep.source = TRUE, encoding = "UTF-8"), error = function(e) e) else NULL
 parse_ok <- has_app && !inherits(parsed, "error")
 if (has_app) {
-  r108_item(parse_ok, "app.R に文法の誤りがない",
+  da108_item(parse_ok, "app.R に文法の誤りがない",
     if (inherits(parsed, "error")) paste0("app.R を読めません: ", conditionMessage(parsed),
       "\n      かっこ ( ) や { }、カンマの数を確かめましょう。RStudio ではエディタの左端に赤い × が出ます。"))
 }
@@ -45,7 +45,7 @@ ends_ok <- parse_ok && length(parsed) > 0 &&
   is.call(parsed[[length(parsed)]]) &&
   identical(sub("^shiny::", "", paste(deparse(parsed[[length(parsed)]][[1]]), collapse = "")), "shinyApp") &&
   !any(c("runApp", "runGadget") %in% calls)
-r108_item(ends_ok, "app.R の最後の行が shinyApp(ui, server) で、runApp() を書いていない",
+da108_item(ends_ok, "app.R の最後の行が shinyApp(ui, server) で、runApp() を書いていない",
   if (!parse_ok) "先に上の項目を直しましょう。"
   else if (any(c("runApp", "runGadget") %in% calls)) "app.R の中に runApp() を書くと、読み込んだだけでアプリが起動して止まらなくなります。app.R からは消し、起動は RStudio の「Run App」かコンソールで行いましょう。"
   else "app.R は ui と server を作り、最後の行に shinyApp(ui, server) を書きます。")
@@ -60,7 +60,7 @@ if (shiny_ok && parse_ok && ends_ok) {
     error = function(e) { load_msg <<- conditionMessage(e); NULL })
 }
 load_ok <- !is.null(app)
-r108_item(load_ok, "shinyAppFile(\"app.R\") でエラーなく読み込める（データの読み込みを含む）",
+da108_item(load_ok, "shinyAppFile(\"app.R\") でエラーなく読み込める（データの読み込みを含む）",
   if (!(shiny_ok && parse_ok && ends_ok)) "先に上の項目を直しましょう。"
   else c(paste0("エラー: ", load_msg),
     if (grepl("cannot open|does not exist|存在しません|開くことができません", load_msg))
@@ -194,19 +194,19 @@ find_outputs <- function(html) {
 
 inputs <- if (nzchar(html)) tryCatch(find_inputs(html), error = function(e) list()) else list()
 outputs <- if (nzchar(html)) tryCatch(find_outputs(html), error = function(e) character()) else character()
-r108_item(load_ok && length(inputs) >= 1,
+da108_item(load_ok && length(inputs) >= 1,
   paste0("画面（ui）に入力が1つ以上ある",
          if (length(inputs)) paste0("（", paste(names(inputs), collapse = ", "), "）") else ""),
   if (!load_ok) "先に上の項目を直しましょう。"
   else "ui に selectInput(\"region\", \"地域\", choices = ...) のような入力を置きましょう。")
-r108_item(load_ok && length(outputs) >= 1,
+da108_item(load_ok && length(outputs) >= 1,
   paste0("画面（ui）に出力が1つ以上ある",
          if (length(outputs)) paste0("（", paste(outputs, collapse = ", "), "）") else ""),
   if (!load_ok) "先に上の項目を直しましょう。"
   else "ui に plotOutput(\"sales_plot\") のような出力の置き場所を作りましょう。")
 
 # ---- 5. reactive ----
-r108_item(parse_ok && "reactive" %in% calls, "server で reactive() を使っている",
+da108_item(parse_ok && "reactive" %in% calls, "server で reactive() を使っている",
   "選んだ地域で絞り込んだデータを selected <- reactive({ ... }) で作り、図と表の両方で selected() として使いましょう。")
 
 # ---- 6・7. testServer で server を動かす ----
@@ -250,22 +250,22 @@ can_test <- load_ok && length(inputs) >= 1 && length(outputs) >= 1
 if (can_test) {
   cat("\nserver を動かして、出力を作っています…\n")
   tr <- run_outputs(app, inputs, outputs)
-  r108_item(tr$ok && !nzchar(tr$fatal),
+  da108_item(tr$ok && !nzchar(tr$fatal),
     "入力に初期値を入れると、すべての出力がエラーなく作られる",
     if (nzchar(tr$fatal)) paste0("server を動かせませんでした: ", tr$fatal)
     else c(paste0("エラー: ", utils::head(tr$errors, 3)),
       if (any(grepl("hasn't been defined|has not been defined|not been defined", tr$errors)))
         "ui の出力の名前（plotOutput(\"sales_plot\") の \"sales_plot\"）と、server の output$sales_plot の名前がそろっているか確かめましょう。"
       else "RStudio で「Run App」を押してアプリを動かし、コンソールに出るエラーを見て直しましょう。"))
-  r108_item(tr$ok && length(tr$changed) >= 1,
+  da108_item(tr$ok && length(tr$changed) >= 1,
     paste0("入力を変えると出力が変わる",
            if (length(tr$changed)) paste0("（", tr$changed_by, " を変えると ", paste(tr$changed, collapse = ", "), " が変わる）") else ""),
     if (!tr$ok) "先に上の項目を直しましょう。"
     else "出力を作る render の中で input$region（または reactive で作った selected()）を使い、選んだ値でデータを絞り込みましょう。")
 } else {
   msg <- "上の項目（読み込み・入力・出力）を直すと、server を動かして確かめます。"
-  r108_item(FALSE, "入力に初期値を入れると、すべての出力がエラーなく作られる", msg)
-  r108_item(FALSE, "入力を変えると出力が変わる", msg)
+  da108_item(FALSE, "入力に初期値を入れると、すべての出力がエラーなく作られる", msg)
+  da108_item(FALSE, "入力を変えると出力が変わる", msg)
 }
 
-r108_finish(102, c(120L, 27L, 26L, 18L, 7L, 27L, 26L, 24L, 7L, 110L, 110L, 110L, 108L))
+da108_finish(102, c(110L, 107L, 27L, 26L, 18L, 7L, 27L, 26L, 24L, 7L, 110L, 110L, 110L, 108L))

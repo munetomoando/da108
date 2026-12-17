@@ -17,7 +17,7 @@ function packageDir(id) {
 
 export default function thirdPartyLicenses() {
   return {
-    name: 'r108-third-party-licenses',
+    name: 'da108-third-party-licenses',
     apply: 'build',
     generateBundle() {
       const dirs = new Set();

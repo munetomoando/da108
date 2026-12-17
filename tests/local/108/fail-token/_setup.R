@@ -13,7 +13,7 @@ g("init", "-q", "-b", "main")
 g("config", "user.name", "Sorano Hanako")
 g("config", "user.email", "hanako@example.com")
 # 1. プロジェクトと .gitignore
-g("add", ".gitignore", "r108_final.Rproj")
+g("add", ".gitignore", "da108_final.Rproj")
 g("commit", "-q", "-m", "プロジェクトと .gitignore を作る")
 # 2〜4. 報告書を少しずつ書く（見出しの位置で切る）
 cut_at <- function(h) { i <- grep(h, final, fixed = TRUE)[1]; final[seq_len(i - 1L)] }
@@ -29,6 +29,6 @@ writeLines(readme, "README.md", useBytes = TRUE)
 g("add", "README.md")
 g("commit", "-q", "-m", "README を書く")
 # GitHub に push したのと同じ状態を、ネットワークを使わずに作る
-g("remote", "add", "origin", "https://github.com/sorano-hanako/r108_final.git")
+g("remote", "add", "origin", "https://github.com/sorano-hanako/da108_final.git")
 g("update-ref", "refs/remotes/origin/main", "HEAD")
 g("branch", "-q", "--set-upstream-to=origin/main", "main")

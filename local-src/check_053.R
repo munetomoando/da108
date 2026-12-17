@@ -75,24 +75,24 @@ if (lock_ok) {
   m <- regmatches(lock, regexec("^\\s*\"Package\"\\s*:\\s*\"([^\"]+)\"", lock))
   lock_pkgs <- unique(vapply(m[lengths(m) > 0], `[[`, "", 2))
 }
-r108_item(lock_ok, "renv.lock がある",
+da108_item(lock_ok, "renv.lock がある",
   "プロジェクトを開いた状態で renv::init() を実行し、パッケージを入れたら renv::snapshot() で renv.lock を書き出しましょう。")
 
 # ---- 2. 番号付きスクリプト ----
-r108_item(length(scripts) >= 2,
+da108_item(length(scripts) >= 2,
   paste0("番号付きのスクリプトが2本以上ある",
          if (length(scripts)) paste0("（", paste(basename(scripts), collapse = ", "), "）") else ""),
   "scripts フォルダに 01_clean.R、02_analysis.R のように、2桁の番号と _ で始まる名前のスクリプトを置きましょう。")
 if (length(scripts) && !parse_ok) {
   bad <- names(scanned)[!vapply(scanned, `[[`, TRUE, "ok")]
-  r108_item(FALSE, "スクリプトに文法の誤りがない",
+  da108_item(FALSE, "スクリプトに文法の誤りがない",
     paste0(bad[1], " を読めません: ", scanned[[bad[1]]]$error))
 }
 
 # ---- 3. パッケージが renv.lock に記録されている ----
 used_pkgs <- sort(unique(unlist(lapply(scanned, `[[`, "pkgs"))))
 missing_pkgs <- setdiff(used_pkgs, lock_pkgs)
-r108_item(lock_ok && parse_ok && length(missing_pkgs) == 0,
+da108_item(lock_ok && parse_ok && length(missing_pkgs) == 0,
   "スクリプトで使うパッケージがすべて renv.lock に記録されている",
   if (length(missing_pkgs) && lock_ok)
     paste0("renv.lock に ", paste(missing_pkgs, collapse = ", "),
@@ -107,12 +107,12 @@ bad_paths <- unique(unlist(lapply(scanned, function(s) s$strings[grepl(abs_pat, 
 uses_setwd <- names(scanned)[vapply(scanned, function(s) "setwd" %in% s$calls, TRUE)]
 no_here <- names(scanned)[does_io & !uses_here]
 here_ok <- parse_ok && any(uses_here) && length(no_here) == 0
-r108_item(here_ok, "ファイルを読み書きするスクリプトで here() を使っている",
+da108_item(here_ok, "ファイルを読み書きするスクリプトで here() を使っている",
   if (length(no_here)) paste0(paste(basename(no_here), collapse = ", "),
     " でファイルの場所を here(\"data\", \"pref_panel.csv\") のように書きましょう（library(here) が必要です）。")
   else "read_csv() や write_csv() に渡すパスを here() で書きましょう。")
 safe_paths <- parse_ok && length(uses_setwd) == 0 && length(bad_paths) == 0
-r108_item(safe_paths, "setwd() や、自分の PC でしか通じないパスを使っていない",
+da108_item(safe_paths, "setwd() や、自分の PC でしか通じないパスを使っていない",
   c(if (length(uses_setwd)) paste0(paste(basename(uses_setwd), collapse = ", "),
       " の setwd() を消し、パスは here() で書きましょう。"),
     if (length(bad_paths)) paste0("次のパスはほかの PC では通じません: ",
@@ -120,7 +120,7 @@ r108_item(safe_paths, "setwd() や、自分の PC でしか通じないパスを
 
 # ---- 5. set.seed ----
 uses_seed <- any(vapply(scanned, function(s) "set.seed" %in% s$calls, TRUE))
-r108_item(parse_ok && uses_seed, "set.seed() で乱数の種を固定している",
+da108_item(parse_ok && uses_seed, "set.seed() で乱数の種を固定している",
   "ブートストラップなど乱数を使う直前に set.seed(2026) のように書き、誰が何度実行しても同じ結果になるようにしましょう。")
 
 # ---- 6〜8. 一時フォルダで2回実行して、結果を比べる ----
@@ -130,7 +130,7 @@ result_ext <- "\\.(csv|tsv|txt|md|json)$"
 old_time <- as.POSIXct("2000-01-01 00:00:00", tz = "UTC")
 
 run_in_copy <- function(tag) {
-  dest <- tempfile(paste0("r108_053_", tag, "_"))
+  dest <- tempfile(paste0("da108_053_", tag, "_"))
   dir.create(dest, recursive = TRUE)
   files <- list.files(".", recursive = TRUE, all.files = TRUE, no.. = TRUE)
   files <- files[!grepl(skip_pat, files)]
@@ -176,7 +176,7 @@ if (can_run) {
   run1 <- run_in_copy("a")
   run2 <- if (run1$ok) run_in_copy("b") else NULL
   unlink(c(run1$dir, run2$dir), recursive = TRUE)
-  r108_item(run1$ok && run2$ok,
+  da108_item(run1$ok && run2$ok,
     "まっさらなコピーで、スクリプトを番号順に実行するとエラーなく最後まで動く",
     if (!run1$ok) paste0(run1$failed, " でエラーになりました（output フォルダがない状態から番号順に実行しています）。\n",
                          "      エラーの内容:\n", run1$log)
@@ -186,7 +186,7 @@ if (can_run) {
     cat("  （作られた結果ファイル: ",
         if (length(run1$md5)) paste(names(run1$md5), collapse = ", ") else "なし", "）\n", sep = "")
   }
-  r108_item(run1$ok && length(run1$md5) >= 1,
+  da108_item(run1$ok && length(run1$md5) >= 1,
     "結果をファイル（csv など）に書き出している",
     if (run1$ok) "推定結果を write_csv(結果, here(\"output\", \"result.csv\")) のようにファイルに保存しましょう。"
     else "先に上の項目（エラーなく最後まで動く）を直しましょう。")
@@ -197,15 +197,15 @@ if (can_run) {
           names(run1$md5)[names(run1$md5) %in% names(run2$md5) &
                             run1$md5 != run2$md5[names(run1$md5)]])
   } else character()
-  r108_item(same, "2回実行した結果ファイルが一致する（再現できる）",
+  da108_item(same, "2回実行した結果ファイルが一致する（再現できる）",
     if (length(diff_files)) paste0(paste(diff_files, collapse = ", "),
       " の中身が1回目と2回目で違いました。乱数を使う前に set.seed() を置いているか確かめましょう。")
     else "先に上の項目を直しましょう。")
 } else {
   msg <- "上の項目（番号付きスクリプト・here()・setwd()）を直すと、実際に実行して確かめます。"
-  r108_item(FALSE, "まっさらなコピーで、スクリプトを番号順に実行するとエラーなく最後まで動く", msg)
-  r108_item(FALSE, "結果をファイル（csv など）に書き出している", msg)
-  r108_item(FALSE, "2回実行した結果ファイルが一致する（再現できる）", msg)
+  da108_item(FALSE, "まっさらなコピーで、スクリプトを番号順に実行するとエラーなく最後まで動く", msg)
+  da108_item(FALSE, "結果をファイル（csv など）に書き出している", msg)
+  da108_item(FALSE, "2回実行した結果ファイルが一致する（再現できる）", msg)
 }
 
-r108_finish(53, c(120L, 27L, 26L, 18L, 7L, 26L, 31L, 25L, 7L, 111L, 28L, 27L, 104L))
+da108_finish(53, c(110L, 107L, 27L, 26L, 18L, 7L, 26L, 31L, 25L, 7L, 111L, 28L, 27L, 104L))

@@ -10,7 +10,7 @@ learn: [fluidPage, selectInput, plotOutput, renderPlot, reactive]
 allow: [shinyApp, titlePanel, sidebarLayout, sidebarPanel, mainPanel, tableOutput, renderTable, runApp, paste0]
 local:
   script: check_102.R
-  code_sha256: "4be5fc00697ac1a7215867d2ffa1dc12566061203acd7eab4087845c325e5230"
+  code_sha256: "d0ded0374b6d976c784a6292b5dc9f2538aa3ab76439ab1fa2030fc8fd527e04"
   instructions: |
     **実行する前に**
     - 本文の手順を終え、プロジェクトのフォルダに `app.R` と `data/sora_stores.csv`・`data/store_sales_daily.csv` がそろっていること
