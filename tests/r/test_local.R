@@ -19,7 +19,7 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 root <- normalizePath(".")
-if (!dir.exists(file.path(root, "tests", "local"))) stop("プロジェクトのルート（r108/）で実行してください。")
+if (!dir.exists(file.path(root, "tests", "local"))) stop("プロジェクトのルート（da108/）で実行してください。")
 
 # 確認スクリプトを作り直す（node がなければ、いまある public/local/ を使う）
 st <- tryCatch(system2("node", file.path(root, "scripts", "build-r.mjs"), stdout = TRUE, stderr = TRUE),

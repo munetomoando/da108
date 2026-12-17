@@ -38,7 +38,7 @@ export default function Sources() {
         <h2>公的統計を加工して作成したデータ</h2>
         <p>
           次のデータは、各府省が公表した統計を、著者（安藤至大）が加工して作成したものです。加工後の数値は国が作成したものではありません。元の統計は政府標準利用規約（第2.0版）に従って利用しています。統計表の番号や取得日などの詳細は、各データのコードブック（
-          <a href="https://github.com/munetomoando/r108/tree/main/public/data/codebook">public/data/codebook/</a>）にあります。
+          <a href="https://github.com/munetomoando/da108/tree/main/public/data/codebook">public/data/codebook/</a>）にあります。
         </p>
         <table>
           <thead>

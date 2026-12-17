@@ -34,7 +34,7 @@ export default function thirdPartyLicenses() {
         })
         .sort((a, b) => a.name.localeCompare(b.name));
       const header = [
-        'Rデータ分析 108ステップ（r108）に同梱しているサードパーティのソフトウェア',
+        'Rデータ分析 108ステップ（da108）に同梱しているサードパーティのソフトウェア',
         '',
         'このサイトは次のソフトウェアを含みます。各ソフトウェアの著作権表示とライセンス文を、配布元のファイルのまま載せます。',
         'R 本体と R のパッケージ（webR）は、このサイトには含まれず、学習者のブラウザが webr.r-wasm.org と repo.r-wasm.org から直接読み込みます。',

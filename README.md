@@ -1,4 +1,4 @@
-# Rデータ分析 108ステップ（r108）
+# Rデータ分析 108ステップ（da108）
 
 R を使ったことがない経済学部2年生が、ブラウザだけで順に学べる無償の自習アプリです。
 4段階 × 3部 × 9ステップ ＝ 108ステップ。R の実行・採点・進捗保存はすべて学生のブラウザ内（[webR](https://docs.r-wasm.org/webr/)）で完結し、サーバーを持ちません。
@@ -45,7 +45,7 @@ npm run dev            # http://localhost:5173/
 npm test               # TypeScript の単体テストとスキーマ検証
 npm run test:r         # r108check の単体テストと全ステップの正解コード
 npm run test:e2e       # Playwright（ブラウザで webR を起動して判定を確かめる）
-npm run build          # dist/ に静的サイト（base は /r108/）
+npm run build          # dist/ に静的サイト（base は /da108/）
 Rscript data-raw/build_all.R   # データを再生成（チェックサムを public/data/checksums.txt に書く）
 Rscript tests/r/test_synth.R   # 合成データに仕込んだ効果が推定で再現されるか
 ```
@@ -71,4 +71,4 @@ tests/                      r/（通常の R）、unit/（Vitest）、e2e/（Pla
 ## 公開
 
 `main` に push すると GitHub Actions（`.github/workflows/ci.yml`）がビルド（教材の検証を含む）→ GitHub Pages への公開を行います。R テストと E2E は、内容の精査が終わるまで手動実行にしています（Actions の画面で「Run workflow」を押し、full にチェックを入れる）。
-リポジトリの Settings → Pages で Source を「GitHub Actions」にしてください。リポジトリ名が `r108` 以外のときは、環境変数 `R108_BASE`（例 `/myrepo/`）でビルドの base を変えます。
+リポジトリの Settings → Pages で Source を「GitHub Actions」にしてください。リポジトリ名が `da108` 以外のときは、環境変数 `R108_BASE`（例 `/myrepo/`）でビルドの base を変えます。

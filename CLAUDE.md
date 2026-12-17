@@ -1,4 +1,4 @@
-# r108 — Rデータ分析108ステップ
+# da108 — Rデータ分析108ステップ
 - 仕様は docs/design.md（この設計書をMarkdownで書き出したもの）に従う
 - 教材は content/steps/<3桁番号>/step.yaml と body.md。スキーマは schema/step.schema.json。書き方は docs/content-guide.md
 - 新しいステップを作ったら必ず `Rscript tests/r/run_solutions.R <番号>` を通す
